@@ -1,0 +1,31 @@
+
+
+#include<stdlib.h>
+#include"food.h"
+#include"snake.h"
+
+void generateFood(FOOD *food,int latime,int  lungime,NOD *snake)
+{
+  int a,b;
+  do
+    {
+      a=rand()%(lumgime-2)+1;
+      b=rand()%(latime-2)+1;
+
+      int valid=1;
+      for(NOD *p=snake;p!=NULL;p=p->urm)
+	{
+	  if(p->x==a && p->y==b)
+	    {
+	      valid=0;
+	      break;
+	    }
+	}
+      if(valid==1)
+	{
+	  food->x=a;
+	  food->y=b;
+	  break;
+	}
+    }while(valid==0);
+}

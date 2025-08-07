@@ -1,0 +1,66 @@
+#include "input.h"
+#include <stdio.h>
+#include <termios.h>
+#include <unistd.h>
+
+char getch(void)
+{
+    struct termios oldt, newt;
+    char ch;
+
+    // Salvează setările curente ale terminalului
+    tcgetattr(STDIN_FILENO, &oldt);
+    newt = oldt;
+
+    // Dezactivează modul canonic și echo
+    newt.c_lflag &= ~(ICANON | ECHO);
+
+    // Aplică noile setări imediat
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+
+    // Citește o tastă
+    ch = getchar();
+
+    // Revine la setările originale
+    tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+
+    return ch;
+}
+
+DIRECTION updateDirection(DIRECTION curent)
+{
+  char ch = getch();
+  switch(ch)
+    {
+    case 'w':
+      {
+	if(curent != DOWN)
+	  return UP;
+	break;
+      }
+       case 'a':
+      {
+	if(curent != RIGHT)
+	  return LEFT;
+	break;
+      }
+       case 's':
+      {
+	if(curent != UP)
+	  return DOWN;
+	break;
+      }
+       case 'd':
+      {
+	if(curent != LEFT)
+	  return RIGHT;
+	break;
+      }
+    default :
+      {
+	return curent;
+	break;
+      }
+    }
+  return curent;
+}

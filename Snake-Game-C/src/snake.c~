@@ -1,0 +1,77 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include "snake.h"
+
+NOD *createNod(int ox,int oy)
+{
+  NOD *head=malloc(sizeof(NOD));
+  if(head==NULL)
+    {
+      fprintf(stderr,"NU a avut loc alocarea unui nod!\n");
+      return NULL;
+    }
+  head->x=ox;
+  head->y=oy;
+  head->urm=NULL;
+  return head;
+}
+
+void freeSnake(NOD *lista)
+{
+  while(lista)
+    {
+      NOD *Q=lista;
+      lista=lista->urm;
+      free(Q);
+    }
+}
+
+
+//(1,0) vizual dreapta
+//(0,1) vizual jos(y creste in jos)
+//(-1,0) vizual stanga
+//(0,-1) vizual sus
+void moveSnake(NOD *snake,int X,int Y)
+{
+  if(!snake)
+    return;
+  
+  int antX=snake->x,antY=snake->y,aux1,aux2;
+  snake->x+=X;
+  snake->y+=Y;
+  
+  NOD *p=snake;
+  while(p->urm)
+    {
+      p=p->urm;
+      aux1=p->x;
+      aux2=p->y;
+      
+      p->x=antX;
+      p->y=antY;
+      
+      antX=aux1;
+      antY=aux2;
+    }
+}
+
+void growSnake(NOD *snake,int x,int y)//noul nod are coordonatele (x,y)
+{
+  //presupunem ca nu va fi snake==NULL
+  //apelam in  main dupa ce am creat sarpele
+  NOD *nou=createNod(x,y);
+  NOD *p=snake;
+  while(p->urm)
+    p=p->urm;
+  p->urm=nou;
+  
+}
+
+void getTailPosition(NOD *snake, int *x, int *y)
+{
+  NOD *p=snake;
+  while(p->urm)
+    p=p->urm;
+  *x=p->x;
+  *y=p->y;
+}
